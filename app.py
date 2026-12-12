@@ -1,5 +1,6 @@
 
 import streamlit as st
+from components.llm_sampling_lab.ui import render_sampling_lab
 
 from components.rag_engineering.pdf_ingestion.ui import (
     render_pdf_ingestion_lab
@@ -24,12 +25,15 @@ selected_lab = st.sidebar.selectbox(
         "Embeddings",
         "Vector Database",
         "Retrieval",
-        "RAG Generation"
+        "RAG Generation",
+        "LLM Sampling Lab"
     ]
 )
 
 if selected_lab == "PDF Ingestion":
     render_pdf_ingestion_lab()
+elif selected_lab == "LLM Sampling Lab":
+    render_sampling_lab()
 
 else:
     st.info(f"{selected_lab} is coming soon.")

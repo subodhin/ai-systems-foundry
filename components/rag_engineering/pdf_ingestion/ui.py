@@ -36,14 +36,14 @@ def render_pdf_ingestion_lab():
         pages = extractor.extract_pages(file_bytes)
 
         full_text = "\n\n".join(
-            page["text"] for page in pages
+            page.get("text", "") for page in pages
         )
 
         # 3. Clean extracted text page by page
         cleaned_pages = [
             {
                 "page_number": page["page_number"],
-                "text": cleaner.clean(page["text"])
+                "text": cleaner.clean(page.get("text", ""))
             }
             for page in pages
         ]
@@ -55,6 +55,19 @@ def render_pdf_ingestion_lab():
         # 4. Display document information
         st.success("PDF processed successfully!")
 
+        native_count = sum(
+            str(page.get("extraction_method", "")).lower() == "native"
+            for page in pages
+        )
+        ocr_count = sum(
+            str(page.get("extraction_method", "")).lower() == "ocr"
+            for page in pages
+        )
+        summary_col1, summary_col2, summary_col3 = st.columns(3)
+        summary_col1.metric("Total Pages", metadata.get("page_count", len(pages)))
+        summary_col2.metric("Native Extraction Pages", native_count)
+        summary_col3.metric("OCR Extraction Pages", ocr_count)
+
         col1, col2, col3 = st.columns(3)
 
         col1.metric("Pages", metadata["page_count"])
@@ -63,7 +76,6 @@ def render_pdf_ingestion_lab():
             "Non-empty Pages",
             sum(bool(page["text"].strip()) for page in pages)
         )
-
         # 5. Display metadata
         with st.expander("Document Metadata"):
             st.json(metadata)
@@ -71,15 +83,26 @@ def render_pdf_ingestion_lab():
         # 6. Display original extracted content
         st.subheader("Extracted Content")
 
-        for page in pages:
+        for index, page in enumerate(pages, start=1):
+            page_number = page.get("page_number", index)
+            page_text = page.get("text", "")
+            extraction_method = str(page.get("extraction_method", "")).lower()
+            if extraction_method == "native":
+                method_badge = "🟢 Native — PyMuPDF"
+            elif extraction_method == "ocr":
+                method_badge = "🟠 OCR — Tesseract"
+            else:
+                method_badge = "⚪ Extraction method unavailable"
 
-            with st.expander(f"Original - Page {page['page_number']}"):
+            with st.expander(f"Page {page_number}"):
+                st.markdown(f"**{method_badge}**")
+                st.caption(f"Character count: {len(page_text)}")
 
                 st.text_area(
                     "Extracted Text",
-                    value=page["text"],
+                    value=page_text,
                     height=200,
-                    key=f"original_page_{page['page_number']}"
+                    key=f"original_page_{page_number}"
                 )
 
         # 7. Display cleaned content

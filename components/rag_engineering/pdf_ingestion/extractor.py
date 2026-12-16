@@ -1,17 +1,27 @@
 import fitz
 from typing import Dict, List, Any
 
+import logging
+import time
+
+import fitz
+
+logger = logging.getLogger(__name__)
+
 
 class PDFExtractor:
 
 
     def validate_file(self, file_bytes: bytes) -> bool:
         """Validate PDF content."""
+        logger.debug("Validating PDF file. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
 
         if not file_bytes:
+            logger.error("Empty PDF file<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
             raise ValueError("Empty PDF file.")
 
         if not file_bytes.startswith(b"%PDF"):
+            logger.error("Invalid PDF file<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
             raise ValueError("Invalid PDF file.")
 
         return True
@@ -54,6 +64,8 @@ class PDFExtractor:
 
     def get_metadata(self, file_bytes: bytes) -> Dict[str, Any]:
         """Extract PDF metadata."""
+
+        logger.info("Extracting PDF metadata. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
 
         self.validate_file(file_bytes)
 

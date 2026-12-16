@@ -6,6 +6,13 @@ from components.rag_engineering.pdf_ingestion.ui import (
     render_pdf_ingestion_lab
 )
 
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    force=False
+)
 st.set_page_config(
     page_title="AI Systems Foundry",
     page_icon="🧪",

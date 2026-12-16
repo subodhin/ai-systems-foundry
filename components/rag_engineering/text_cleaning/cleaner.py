@@ -1,5 +1,11 @@
 import re
 import unicodedata
+import logging
+import time
+
+import fitz
+
+logger = logging.getLogger(__name__)
 
 
 class TextCleaner:
@@ -7,6 +13,8 @@ class TextCleaner:
     def clean(self, text: str) -> str:
         """Clean extracted PDF text while preserving document structure."""
 
+        logger.info("Cleaning text. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
+ 
         if not text:
             return ""
 
@@ -48,4 +56,6 @@ class TextCleaner:
         text = re.sub(r"\n{3,}", "\n\n", text)
 
         # 9. Remove leading and trailing whitespace
+        logger.info("Cleaning text completed at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
+        logger.info("Cleaned text length::::::::::::::::::::::::::::::::::::::::::: %d", len(text))
         return text.strip()

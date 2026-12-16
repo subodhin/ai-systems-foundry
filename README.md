@@ -9,25 +9,47 @@
 </div>
 
 ---
+An open-source, hands-on playground for learning how modern AI systems work - from LLM fundamentals and document processing to RAG, embeddings, vector databases and agentic AI.
+
+Designed for beginners and intermediate learners. Learn at your own pace through practical experiments, interactive labs and lightweight tools.
+
+---
+
+## 📑 Table of Contents
+
+1. [Explore the Labs](#-explore-the-labs)
+2. [Getting Started](#-getting-started)
+3. [System Requirements](#-system-requirements)
+4. [Technology Stack](#-technology-stack)
+5. [Project Structure](#-project-structure)
+6. [What We're Building](#-what-were-building)
+7. [Who Is This For?](#-who-is-this-for)
+8. [Contribute](#-contribute)
+
+---
 
 ## ◈ Explore the Labs
 
-Pick a topic, experiment with it, and discover how AI works!
+Pick a topic, experiment with it and understand how AI works.
 
 | Lab | What You Can Explore | Status |
 |---|---|---|
-| PDF Ingestion | Upload PDFs and extract document content | Available |
+| PDF Ingestion | Extract text from digital, scanned and mixed PDFs using native extraction and OCR | Available |
 | Text Processing | Clean and prepare text for AI applications | In Progress |
-| Chunking | Explore different document chunking strategies | Coming Soon |
+| Chunking | Explore document chunking strategies | Coming Soon |
 | Embeddings | Understand and experiment with text embeddings | Coming Soon |
-| Vector Database | Explore how AI systems store and search information | Coming Soon |
+| Vector Database | Explore vector storage and search | Coming Soon |
 | Retrieval | Experiment with similarity search and retrieval | Coming Soon |
-| RAG Generation | See how AI generates answers using retrieved context | Coming Soon |
-| LLM Sampling | Experiment with temperature, Top-K and Top-P | Available |
+| RAG Generation | Generate answers using retrieved context | Coming Soon |
+| LLM Sampling | Experiment with Temperature, Top-K and Top-P | Available |
 
-## ⌘ Get Started
+*Labs are developed progressively.*
 
-Get the playground running in a few simple steps.
+---
+
+## ⌘ Getting Started
+
+You don't need a complex AI environment to get started.
 
 ### 1. Clone the repository
 
@@ -44,8 +66,16 @@ python3 -m venv .venv
 
 ### 3. Activate the environment
 
+**Linux / macOS**
+
 ```bash
 source .venv/bin/activate
+```
+
+**Windows**
+
+```bash
+.venv\Scripts\activate
 ```
 
 ### 4. Install dependencies
@@ -60,21 +90,58 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal and start experimenting!
+Open the local URL displayed in your terminal and start exploring!
+
+---
+
+## 💻 System Requirements
+
+The core playground is designed to run locally without expensive infrastructure or a dedicated GPU.
+
+| Requirement | Recommendation |
+|---|---|
+| Operating System | Windows, Linux or macOS |
+| Python | 3.8 or later |
+| RAM | 4 GB minimum recommended |
+| Storage | 1 GB free space recommended |
+| Git | Required to clone the repository |
+| Internet | Required for initial setup and dependency installation |
+| GPU | Not required for the core playground |
+
+### Optional tools for specific labs
+
+Some experiments require additional tools:
+
+| Tool | Used For |
+|---|---|
+| Tesseract OCR | Extracting text from scanned documents |
+| Ollama | Running local LLMs and embedding models |
+| Qdrant | Vector database experiments |
+| Groq API | Cloud-based LLM inference |
+
+You can start with the core playground and install additional tools as you explore individual labs.
+
+---
 
 ## ⬡ Technology Stack
+
+The project prioritizes lightweight, open-source and beginner-friendly technologies.
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming |
 | Streamlit | Interactive user interface |
 | PyMuPDF | PDF text extraction |
+| Tesseract OCR | Scanned document text extraction |
+| Pillow | Image processing |
 | LangChain | Document processing and AI workflows |
 | Ollama | Local LLM and embedding experiments |
-| Qdrant | Vector database experiments |
+| Qdrant | Vector database |
 | Groq | LLM inference |
 
-*Technologies will be integrated progressively as the labs evolve.*
+**Learning philosophy:** Start small, run locally and understand each component before moving to more advanced AI systems.
+
+---
 
 ## ⌗ Project Structure
 
@@ -82,7 +149,6 @@ Open the local URL displayed in your terminal and start experimenting!
 ai-systems-foundry/
 │
 ├── app.py
-│
 ├── components/
 │   ├── rag_engineering/
 │   │   ├── pdf_ingestion/
@@ -90,55 +156,54 @@ ai-systems-foundry/
 │   │   └── ...
 │   │
 │   ├── llm_sampling_lab/
-│   │   ├── sampling.py
-│   │   └── ui.py
-│   │
 │   └── ...
 │
-├── experiments/
-├── sample_data/
+├── core/
+├── assets/
 ├── tests/
-│
 ├── requirements.txt
 └── README.md
 ```
 
+---
+
 ## ⟁ What We're Building
 
 - Interactive experiments for understanding AI concepts.
-- Hands-on exploration of LLMs and their parameters.
-- Document processing and RAG workflows.
+- Hands-on exploration of LLMs and model parameters.
+- Document ingestion and processing pipelines.
+- End-to-end Retrieval-Augmented Generation (RAG).
 - Embeddings, vector databases and retrieval techniques.
 - Practical introductions to AI agents and agentic workflows.
+- Experiments with modern AI engineering tools and techniques.
+
+---
 
 ## ◉ Who Is This For?
 
 AI Systems Foundry is an open learning playground for anyone curious about AI.
 
-Whether you're:
-- A student or fresher taking your first steps into AI.
-- A software engineer exploring LLMs and modern AI technologies.
-- An experienced professional transitioning into AI engineering.
-- An AI enthusiast looking to understand how things work.
+- **Students and beginners** taking their first steps into AI.
+- **Software engineers** exploring LLMs and modern AI technologies.
+- **Intermediate developers** looking to understand practical AI engineering.
+- **Experienced professionals** transitioning into AI engineering.
+- **AI enthusiasts** who enjoy learning by experimenting.
 
-You are welcome here!
+No need to be an AI expert. Start with a topic that interests you and learn one concept at a time.
 
-No need to be an AI expert. Start with a topic that interests you, experiment at your own pace, and learn by doing.
+---
 
-## ⌬ Contribute & Connect
+## ⌬ Contribute
 
-AI Systems Foundry is an evolving project. New experiments and learning opportunities will be added progressively.
+AI Systems Foundry is an evolving open-source learning project.
 
-Ideas, feedback, suggestions, and contributions are always welcome.
+Ideas, feedback, suggestions and contributions are welcome.
 
-**Author:** Subodhi Nanayakkara
-
+**Author:** Subodhi Nanayakkara  
 **GitHub:** [@subodhin](https://github.com/subodhin)
 
 ---
 
-<div align="center">
-  <b>Curious about AI? Pick a lab and give it a try. ⚗️</b>
-  <br/>
-  <sub>Start small. Experiment freely. Keep learning.</sub>
-</div>
+**Curious about AI? Pick a lab and give it a try.**
+
+*Start small. Experiment freely. Keep learning.* ⚗️

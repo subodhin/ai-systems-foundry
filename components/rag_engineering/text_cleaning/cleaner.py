@@ -1,61 +1,40 @@
+import logging
 import re
 import unicodedata
-import logging
-import time
-
-import fitz
 
 logger = logging.getLogger(__name__)
 
 
 class TextCleaner:
+    """Normalize extracted text while keeping its document structure."""
 
     def clean(self, text: str) -> str:
-        """Clean extracted PDF text while preserving document structure."""
-
-        logger.info("Cleaning text. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
- 
+        """Clean extracted PDF or OCR text without flattening its paragraphs."""
         if not text:
+            logger.debug("Skipping empty text cleanup")
             return ""
 
-        # 1. Normalize Unicode characters
+        original_length = len(text)
         text = unicodedata.normalize("NFKC", text)
-
-        # 2. Normalize line endings
         text = text.replace("\r\n", "\n").replace("\r", "\n")
+        text = text.replace("\u00a0", " ")
 
-        # 3. Remove zero-width and unwanted control characters
+        # Drop nonprinting controls, but keep line structure and joiners used
+        # by some scripts and emoji. Newlines and tabs are normalized below.
         text = "".join(
             char for char in text
-            if unicodedata.category(char) != "Cf"
-            or char == "\n"
+            if char in "\n\t\u200c\u200d"
+            or not unicodedata.category(char).startswith("C")
         )
 
-        text = "".join(
-            char for char in text
-            if char in "\n\t" or not unicodedata.category(char).startswith("C")
-        )
+        # Join alphabetic words split by a line-end hyphen. Restrict this to
+        # one physical line break so paragraph breaks and spaced dashes stay.
+        text = re.sub(r"(?<=[^\W\d_])-[ \t]*\n[ \t]*(?=[^\W\d_])", "", text)
 
-        # 4. Replace non-breaking spaces
-        text = text.replace("\u00A0", " ")
-
-        # 5. Fix words split across lines by hyphenation
-        text = re.sub(
-            r"(?<=[a-zA-Z])-\s*\n\s*(?=[a-zA-Z])",
-            "",
-            text
-        )
-
-        # 6. Normalize spaces and tabs
         text = re.sub(r"[ \t]+", " ", text)
-
-        # 7. Remove spaces around line breaks
         text = re.sub(r" *\n *", "\n", text)
-
-        # 8. Normalize excessive blank lines
         text = re.sub(r"\n{3,}", "\n\n", text)
+        text = text.strip()
 
-        # 9. Remove leading and trailing whitespace
-        logger.info("Cleaning text completed at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
-        logger.info("Cleaned text length::::::::::::::::::::::::::::::::::::::::::: %d", len(text))
-        return text.strip()
+        logger.debug("Cleaned extracted text (%d to %d characters)", original_length, len(text))
+        return text

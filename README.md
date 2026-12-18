@@ -1,17 +1,21 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:9370DB,100:5B21B6&height=110&section=header&text=AI%20Systems%20Foundry&fontSize=30&fontColor=FFFFFF&animation=fadeIn&fontAlignY=55" width="100%" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:172554,50:3730A3,100:6D28D9&height=120&section=header&text=AI%20Systems%20Foundry&fontSize=32&fontColor=FFFFFF&animation=fadeIn&fontAlignY=50&desc=Explore%20%7C%20Experiment%20%7C%20Build%20AI&descAlignY=75&descSize=13" width="100%" />
+
   <br/>
-  <b>Explore. Experiment. Learn AI by Doing.</b>
-  <br/><br/>
-  New to AI or exploring what's next in your tech journey?
-  <br/>
-  Learn, experiment, and discover AI concepts through hands-on labs.
+
+  <h3>Explore. Experiment. Learn AI by Doing.</h3>
+
+  <p>
+    An open-source playground for understanding and building modern AI systems.
+    <br/>
+    From LLM fundamentals and document processing to RAG, embeddings,
+    vector databases and agentic AI.
+  </p>
+
+  <p>
+    <i>Learn at your own pace. Experiment with real tools. Build practical AI engineering skills.</i>
+  </p>
 </div>
-
----
-An open-source, hands-on playground for learning how modern AI systems work - from LLM fundamentals and document processing to RAG, embeddings, vector databases and agentic AI.
-
-Designed for beginners and intermediate learners. Learn at your own pace through practical experiments, interactive labs and lightweight tools.
 
 ---
 

@@ -36,7 +36,7 @@ Pick a topic, experiment with it and understand how AI works.
 |---|---|---|
 | PDF Ingestion | Extract text from digital, scanned and mixed PDFs using native extraction and OCR | Available |
 | Text Processing | Clean and prepare text for AI applications | In Progress |
-| Chunking | Explore document chunking strategies | Coming Soon |
+| Chunking | Explore document chunking strategies in the interactive PDF lab | Available |
 | Embeddings | Understand and experiment with text embeddings | Coming Soon |
 | Vector Database | Explore vector storage and search | Coming Soon |
 | Retrieval | Experiment with similarity search and retrieval | Coming Soon |
@@ -44,6 +44,29 @@ Pick a topic, experiment with it and understand how AI works.
 | LLM Sampling | Experiment with Temperature, Top-K and Top-P | Available |
 
 *Labs are developed progressively.*
+
+### Chunking in the RAG pipeline
+
+After PDF extraction and text cleaning, chunking divides each page into
+retrievable passages. Retrieval works with these focused passages instead of
+searching one large document, and the passage metadata keeps each result tied
+to its source page.
+
+The chunking lab uses a recursive character-based strategy. It prefers
+paragraph boundaries (`\n\n`), then line boundaries, sentence endings, spaces,
+and finally a character limit when no natural boundary fits. Its defaults are
+1,000 characters per chunk and 150 characters of overlap. Overlap repeats
+nearby text across chunk boundaries to retain context; increasing it also
+increases stored text and can produce duplicate retrieved context.
+
+Each chunk records its `document_id`, one-based `page_number`, zero-based
+`chunk_index`, half-open `start_char` and `end_char` offsets in the cleaned page
+text, `extraction_method`, and chunk `text`.
+
+To try it, launch the app, select **Chunking** (or **PDF Ingestion**), upload a
+PDF, and choose **Generate chunks**. Adjust chunk size and overlap and generate
+again to compare page distribution, chunk sizes, source coverage, and chunk
+previews without uploading the PDF again in the same session.
 
 ---
 

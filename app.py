@@ -41,6 +41,8 @@ if selected_lab == "PDF Ingestion":
     render_pdf_ingestion_lab()
 elif selected_lab == "LLM Sampling Lab":
     render_sampling_lab()
+elif selected_lab == "Chunking":
+    render_pdf_ingestion_lab()
 
 else:
     st.info(f"{selected_lab} is coming soon.")

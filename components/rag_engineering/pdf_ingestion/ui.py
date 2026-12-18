@@ -142,16 +142,31 @@ def _render_chunking_lab(pages, document_id):
                 "Cleaned page text", page["text"], height=250,
                 key=f"chunk_original_{document_id}_{page_number}",
             )
-            for chunk in page_chunks:
-                with chunks_col.expander(
-                    f"Chunk {chunk['chunk_index']} · {len(chunk['text'])} characters"
-                ):
-                    st.json({key: value for key, value in chunk.items() if key != "text"})
-                    st.text_area(
-                        "Chunk text", chunk["text"], height=160,
-                        key=f"chunk_text_{document_id}_{page_number}_{chunk['chunk_index']}",
-                    )
+        for chunk in page_chunks:
+                with chunks_col.container(border=True):
+                 st.markdown(
+            f"**Chunk {chunk['chunk_index']}** · "
+            f"{len(chunk['text'])} characters"
+        )
 
+        st.caption(
+            f"Page: {chunk['page_number']} | "
+            f"Offsets: {chunk['start_char']}–{chunk['end_char']} | "
+            f"Method: {chunk['extraction_method']}"
+        )
+
+        st.json({
+            key: value
+            for key, value in chunk.items()
+            if key != "text"
+        })
+
+        st.text_area(
+            "Chunk text",
+            chunk["text"],
+            height=160,
+            key=f"chunk_text_{document_id}_{page_number}_{chunk['chunk_index']}",
+        )
 
 def render_pdf_ingestion_lab():
     st.header("📄 PDF Ingestion and Chunking Lab")

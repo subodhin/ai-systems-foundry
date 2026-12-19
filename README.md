@@ -37,7 +37,7 @@ Pick a topic, experiment with it and understand how AI works.
 | PDF Ingestion | Extract text from digital, scanned and mixed PDFs using native extraction and OCR | Available |
 | Text Processing | Clean and prepare text for AI applications | In Progress |
 | Chunking | Explore document chunking strategies in the interactive PDF lab | Available |
-| Embeddings | Understand and experiment with text embeddings | Coming Soon |
+| Embeddings | Generate text vectors and compare them with cosine similarity | Available |
 | Vector Database | Explore vector storage and search | Coming Soon |
 | Retrieval | Experiment with similarity search and retrieval | Coming Soon |
 | RAG Generation | Generate answers using retrieved context | Coming Soon |
@@ -67,6 +67,38 @@ To try it, launch the app, select **Chunking** (or **PDF Ingestion**), upload a
 PDF, and choose **Generate chunks**. Adjust chunk size and overlap and generate
 again to compare page distribution, chunk sizes, source coverage, and chunk
 previews without uploading the PDF again in the same session.
+
+### Embeddings Lab
+
+The Embeddings Lab generates vectors from text with Ollama's HTTP `/api/embed`
+endpoint, displays model, dynamically detected vector dimensions, latency and
+a vector preview, and compares two texts with cosine similarity, cosine distance,
+Euclidean (L2) distance, Manhattan (L1) distance, and dot product. It reports
+each vector's L2 norm and unit-normalized status, with an optional experiment
+comparing L2-normalized vectors.
+
+Prerequisites: install and start [Ollama](https://ollama.com/) locally. Pull the
+default model:
+
+```bash
+ollama pull nomic-embed-text
+```
+
+Run the playground with `streamlit run app.py`, then choose **Embeddings** in
+the sidebar. The default endpoint is `http://localhost:11434`; the current
+default model is `nomic-embed-text`. The lab reads vector dimensions from the
+API response rather than assuming a fixed size. Cosine metrics compare
+direction; Euclidean distance measures straight-line distance; Manhattan
+distance sums coordinate-wise differences; dot product depends on both
+direction and magnitude. L2 normalization sets vector length to one, making
+dot product equal cosine similarity, while changing distance values. Raw
+vectors remain available because embeddings are not assumed to be normalized.
+Run `pytest` from the project root; Ollama calls are mocked.
+
+Metric scores depend on the embedding model, input, and chosen metric. A high
+similarity score does not guarantee relevance, and there is no universal
+relevance threshold. This lab does not persist vectors or provide vector
+database search.
 
 ---
 

@@ -1,6 +1,7 @@
 
 import streamlit as st
 from components.llm_sampling_lab.ui import render_sampling_lab
+from components.embedding_lab.ui import render_embedding_lab
 
 from components.rag_engineering.pdf_ingestion.ui import (
     render_pdf_ingestion_lab
@@ -9,7 +10,7 @@ from components.rag_engineering.pdf_ingestion.ui import (
 import logging
 
 logging.basicConfig(
-    level=logging.DEBUG,
+    level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
     force=False
 )
@@ -41,6 +42,8 @@ if selected_lab == "PDF Ingestion":
     render_pdf_ingestion_lab()
 elif selected_lab == "LLM Sampling Lab":
     render_sampling_lab()
+elif selected_lab == "Embeddings":
+    render_embedding_lab()
 elif selected_lab == "Chunking":
     render_pdf_ingestion_lab()
 

@@ -42,7 +42,7 @@ class OllamaEmbeddingService:
         if any(not isinstance(text, str) or not text.strip() for text in texts):
             raise ValueError("Each input text must be a non-empty string.")
 
-        logger.info("Embedding generation started for %d input(s)::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", len(texts))
+        logger.info("Embedding generation started for %d input(s)::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", len(texts))
         started = time.perf_counter()
         try:
             response = requests.post(

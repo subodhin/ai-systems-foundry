@@ -142,31 +142,24 @@ def _render_chunking_lab(pages, document_id):
                 "Cleaned page text", page["text"], height=250,
                 key=f"chunk_original_{document_id}_{page_number}",
             )
-        for chunk in page_chunks:
+            for chunk in page_chunks:
                 with chunks_col.container(border=True):
-                 st.markdown(
-            f"**Chunk {chunk['chunk_index']}** · "
-            f"{len(chunk['text'])} characters"
-        )
-
-        st.caption(
-            f"Page: {chunk['page_number']} | "
-            f"Offsets: {chunk['start_char']}–{chunk['end_char']} | "
-            f"Method: {chunk['extraction_method']}"
-        )
-
-        st.json({
-            key: value
-            for key, value in chunk.items()
-            if key != "text"
-        })
-
-        st.text_area(
-            "Chunk text",
-            chunk["text"],
-            height=160,
-            key=f"chunk_text_{document_id}_{page_number}_{chunk['chunk_index']}",
-        )
+                    st.markdown(
+                        f"**Chunk {chunk['chunk_index']}** · "
+                        f"{len(chunk['text'])} characters"
+                    )
+                    st.caption(
+                        f"Page: {chunk['page_number']} | "
+                        f"Offsets: {chunk['start_char']}–{chunk['end_char']} | "
+                        f"Method: {chunk['extraction_method']}"
+                    )
+                    st.json({key: value for key, value in chunk.items() if key != "text"})
+                    st.text_area(
+                        "Chunk text",
+                        chunk["text"],
+                        height=160,
+                        key=f"chunk_text_{document_id}_{page_number}_{chunk['chunk_index']}",
+                    )
 
 def render_pdf_ingestion_lab():
     st.header("📄 PDF Ingestion and Chunking Lab")
@@ -188,10 +181,12 @@ def render_pdf_ingestion_lab():
         st.success("PDF processed successfully!")
         native_count = sum(str(page.get("extraction_method", "")).lower() == "native" for page in pages)
         ocr_count = sum(str(page.get("extraction_method", "")).lower() == "ocr" for page in pages)
-        summary_col1, summary_col2, summary_col3 = st.columns(3)
+        ocr_failed_count = sum(str(page.get("extraction_method", "")).lower() == "ocr_failed" for page in pages)
+        summary_col1, summary_col2, summary_col3, summary_col4 = st.columns(4)
         summary_col1.metric("Total Pages", metadata.get("page_count", len(pages)))
         summary_col2.metric("Native Extraction Pages", native_count)
         summary_col3.metric("OCR Extraction Pages", ocr_count)
+        summary_col4.metric("OCR Pages Without Text", ocr_failed_count)
 
         col1, col2, col3 = st.columns(3)
         col1.metric("Pages", metadata.get("page_count", len(pages)))
@@ -206,7 +201,10 @@ def render_pdf_ingestion_lab():
             page_text = page.get("text", "")
             method = str(page.get("extraction_method", "")).lower()
             method_badge = "🟢 Native — PyMuPDF" if method == "native" else (
-                "🟠 OCR — Tesseract" if method == "ocr" else "⚪ Extraction method unavailable"
+                "🟠 OCR — Tesseract" if method == "ocr" else (
+                    "🔴 OCR attempted; no text returned" if method == "ocr_failed"
+                    else "⚪ Extraction method unavailable"
+                )
             )
             with st.expander(f"Page {page_number}"):
                 st.markdown(f"**{method_badge}**")

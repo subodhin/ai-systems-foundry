@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 def _validated_vector(vector, name="vector"):
     """Return a finite one-dimensional float array, with a consistent error."""
-    logger.debug("your vector: %s, type: %s", vector, type(vector).__name__)
+    # Never log vector contents: vectors can encode sensitive user text.
     try:
         result = np.asarray(vector, dtype=float)
     except (TypeError, ValueError, OverflowError) as exc:

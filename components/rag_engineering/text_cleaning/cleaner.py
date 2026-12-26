@@ -10,9 +10,11 @@ class TextCleaner:
 
     def clean(self, text: str) -> str:
         """Clean extracted PDF or OCR text without flattening its paragraphs."""
-        if not text:
+        if text is None or text == "":
             logger.debug("Skipping empty text cleanup")
             return ""
+        if not isinstance(text, str):
+            raise TypeError("Text to clean must be a string or None.")
 
         original_length = len(text)
         text = unicodedata.normalize("NFKC", text)

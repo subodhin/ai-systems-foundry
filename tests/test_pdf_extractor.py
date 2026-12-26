@@ -73,6 +73,19 @@ def test_mixed_pdf_selects_method_per_page():
     assert [page["page_number"] for page in pages] == [1, 2]
 
 
+def test_ocr_failure_is_reported_without_claiming_native_text():
+    class EmptyOCREngine:
+        def extract_text(self, image):
+            return ""
+
+    document = fitz.open()
+    document.new_page()
+    pages = PDFExtractor(ocr_engine=EmptyOCREngine()).extract_pages(document.tobytes())
+
+    assert pages[0]["text"] == ""
+    assert pages[0]["extraction_method"] == "ocr_failed"
+
+
 @pytest.mark.parametrize("contents, message", [(b"", "Empty"), (b"not a PDF", "Invalid")])
 def test_empty_or_invalid_pdf_raises(contents, message):
     with pytest.raises(ValueError, match=message):

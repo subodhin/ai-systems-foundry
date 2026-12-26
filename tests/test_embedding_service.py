@@ -36,7 +36,7 @@ def test_successful_response_and_request_payload(monkeypatch):
     assert metadata["latency_seconds"] >= 0
     assert calls[0][0] == "http://example.test/api/embed"
     assert calls[0][1]["json"] == {"model": "custom", "input": ["sample text"]}
-    assert calls[0][1]["timeout"] == 30
+    assert calls[0][1]["timeout"] == 120
 
 
 def test_multiple_input_texts(monkeypatch):
@@ -51,6 +51,12 @@ def test_multiple_input_texts(monkeypatch):
 def test_empty_input_rejected_without_request():
     with pytest.raises(ValueError, match="at least one"):
         OllamaEmbeddingService().embed_texts([])
+
+
+@pytest.mark.parametrize("timeout", [0, -1, float("nan"), float("inf"), True, "30"])
+def test_invalid_timeout_is_rejected(timeout):
+    with pytest.raises(ValueError, match="timeout"):
+        OllamaEmbeddingService(timeout=timeout)
 
 
 def test_missing_model_http_error(monkeypatch):

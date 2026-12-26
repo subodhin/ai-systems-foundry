@@ -17,13 +17,13 @@ class EmbeddingServiceError(Exception):
 class OllamaEmbeddingService:
     """Generate embeddings through Ollama's provider-neutral HTTP interface."""
 
-    def __init__(self, base_url="http://localhost:11434", model="nomic-embed-text", timeout=30):
+    def __init__(self, base_url="http://localhost:11434", model="nomic-embed-text", timeout=120):
         if not isinstance(base_url, str) or not base_url.strip():
             raise ValueError("base_url must be a non-empty string.")
         if not isinstance(model, str) or not model.strip():
             raise ValueError("model must be a non-empty string.")
-        if timeout <= 0:
-            raise ValueError("timeout must be greater than zero.")
+        if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("timeout must be a positive finite number of seconds.")
         self.base_url = base_url.rstrip("/")
         self.model = model.strip()
         self.timeout = timeout
@@ -42,7 +42,7 @@ class OllamaEmbeddingService:
         if any(not isinstance(text, str) or not text.strip() for text in texts):
             raise ValueError("Each input text must be a non-empty string.")
 
-        logger.info("Embedding generation started for %d input(s)::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", len(texts))
+        logger.info("Embedding generation started: inputs=%d model=%s", len(texts), self.model)
         started = time.perf_counter()
         try:
             response = requests.post(

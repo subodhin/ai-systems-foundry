@@ -15,6 +15,11 @@ def test_empty_input_returns_empty_string(cleaner, text):
     assert cleaner.clean(text) == ""
 
 
+def test_non_string_input_is_rejected(cleaner):
+    with pytest.raises(TypeError, match="must be a string"):
+        cleaner.clean(["not", "text"])
+
+
 def test_whitespace_only_input_returns_empty_string(cleaner):
     assert cleaner.clean(" \t\n\r\u00a0 ") == ""
 

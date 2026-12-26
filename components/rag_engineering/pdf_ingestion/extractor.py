@@ -24,14 +24,12 @@ class PDFExtractor:
 
     def validate_file(self, file_bytes: bytes) -> bool:
         """Validate PDF content."""
-        logger.debug("Validating PDF file. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
-
         if not file_bytes:
-            logger.error("Empty PDF file<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
+            logger.warning("Rejected empty PDF input")
             raise ValueError("Empty PDF file.")
 
         if not file_bytes.startswith(b"%PDF"):
-            logger.error("Invalid PDF file<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")
+            logger.warning("Rejected input without a PDF signature")
             raise ValueError("Invalid PDF file.")
 
         return True
@@ -53,31 +51,30 @@ class PDFExtractor:
                     native_text = page.get_text("text").strip()
                     sufficient = self._has_sufficient_text(native_text)
                     logger.info(
-                        "Page %d native extraction: %d characters; sufficient text::::::::::::::::::::::::::::::::::::::::::::::::::: %s",
-                        page_number, len(native_text), sufficient,
-                    )
-                    logger.info(
-                        "Page %d native extraction: %d characters; sufficient text::::::::::::::::::::::::::::::::::::::::::::::::::: %s",
+                        "Page %d native extraction: characters=%d sufficient=%s",
                         page_number, len(native_text), sufficient,
                     )
                     method = "native"
                     text = native_text
                     if not sufficient:
-                        logger.info("Page %d OCR fallback triggered:::::::::::::::::::::::::::::::::::::::::::::::::::", page_number)
+                        logger.info("Page %d OCR fallback started", page_number)
                         ocr_started = time.perf_counter()
                         try:
                             pixmap = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
                             with Image.open(BytesIO(pixmap.tobytes("png"))) as image:
                                 ocr_text = self.ocr_engine.extract_text(image)
                             logger.info(
-                                "Page %d OCR completed ::::::::::::::::::::::::::::::::::::::::::::in %.3f seconds (success: %s)",
+                                "Page %d OCR completed in %.3f seconds (text detected: %s)",
                                 page_number, time.perf_counter() - ocr_started, bool(ocr_text.strip()),
                             )
                             if ocr_text.strip():
                                 text = ocr_text.strip()
                                 method = "ocr"
+                            else:
+                                method = "ocr_failed"
                         except Exception as exc:
-                            logger.warning("Page %d OCR fallback failed: %s", page_number, exc)
+                            logger.warning("Page %d OCR fallback failed (%s)", page_number, type(exc).__name__)
+                            method = "ocr_failed"
 
                     pages.append({
                         "page_number": page_number,
@@ -105,7 +102,7 @@ class PDFExtractor:
     def get_metadata(self, file_bytes: bytes) -> Dict[str, Any]:
         """Extract PDF metadata."""
 
-        logger.info("Extracting PDF metadata. started at:::::::::::::::::::::::::::::::::: %s", time.strftime("%Y-%m-%d %H:%M:%S"))
+        logger.info("Reading PDF metadata")
 
         self.validate_file(file_bytes)
 
